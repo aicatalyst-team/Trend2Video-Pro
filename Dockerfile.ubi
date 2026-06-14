@@ -2,17 +2,17 @@ FROM registry.access.redhat.com/ubi9/python-312
 
 WORKDIR /opt/app-root/src
 
-# Install system dependencies (ffmpeg for moviepy video generation)
-USER 0
-RUN dnf install -y ffmpeg-free && dnf clean all
-USER 1001
-
 # Copy dependency file first for layer caching
 COPY requirements.txt .
 
-# Install Python dependencies (skip playwright - not needed for API-only deployment)
-RUN pip install --no-cache-dir -r requirements.txt && \
-    pip install --no-cache-dir uvicorn
+# Install Python dependencies
+# - Skip playwright (not needed for API-only deployment)
+# - Add imageio-ffmpeg (bundles a static ffmpeg binary for moviepy)
+# - Filter out playwright from requirements to avoid heavy browser install
+RUN grep -v playwright requirements.txt > requirements-filtered.txt && \
+    pip install --no-cache-dir -r requirements-filtered.txt && \
+    pip install --no-cache-dir uvicorn imageio-ffmpeg && \
+    rm requirements-filtered.txt
 
 # Copy application code
 COPY . .
