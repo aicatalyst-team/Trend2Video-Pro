@@ -1,0 +1,42 @@
+FROM registry.access.redhat.com/ubi9/python-312
+
+WORKDIR /opt/app-root/src
+
+# Install system dependencies (ffmpeg for moviepy video generation)
+USER 0
+RUN dnf install -y ffmpeg-free && dnf clean all
+USER 1001
+
+# Copy dependency file first for layer caching
+COPY requirements.txt .
+
+# Install Python dependencies (skip playwright - not needed for API-only deployment)
+RUN pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir uvicorn
+
+# Copy application code
+COPY . .
+
+# Create writable directories for outputs and data
+USER 0
+RUN mkdir -p /opt/app-root/src/outputs/audio \
+             /opt/app-root/src/outputs/videos \
+             /opt/app-root/src/outputs/scripts \
+             /opt/app-root/src/outputs/subtitles \
+             /opt/app-root/src/outputs/thumbnails \
+             /opt/app-root/src/outputs/reports \
+             /opt/app-root/src/data/raw \
+             /opt/app-root/src/data/assets \
+             /opt/app-root/src/data/templates && \
+    chgrp -R 0 /opt/app-root && chmod -R g=u /opt/app-root
+USER 1001
+
+# Environment variables for mock mode (no external API keys needed)
+ENV LLM_PROVIDER=mock
+ENV LLM_MODEL=mock-trend2video
+ENV OUTPUT_DIR=outputs
+ENV DATABASE_URL=sqlite:///opt/app-root/src/data/trend2video.db
+
+EXPOSE 8000
+
+CMD ["uvicorn", "api:app", "--host", "0.0.0.0", "--port", "8000"]

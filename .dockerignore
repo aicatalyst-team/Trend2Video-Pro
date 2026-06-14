@@ -1,0 +1,15 @@
+.git
+*.md
+LICENSE
+kubernetes/
+poc-plan.md
+tests/
+docs/
+__pycache__/
+.env*
+*.pyc
+.github/
+evaluation/
+extension/
+.autopoc/
+outputs/
