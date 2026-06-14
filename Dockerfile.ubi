@@ -35,7 +35,7 @@ USER 1001
 ENV LLM_PROVIDER=mock
 ENV LLM_MODEL=mock-trend2video
 ENV OUTPUT_DIR=outputs
-ENV DATABASE_URL=sqlite:///opt/app-root/src/data/trend2video.db
+ENV DATABASE_URL=sqlite:////tmp/trend2video.db
 
 EXPOSE 8000
 
