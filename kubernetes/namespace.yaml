@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: poc-trend2video-pro
+  labels:
+    app.kubernetes.io/name: trend2video-pro
+    app.kubernetes.io/managed-by: autopoc
