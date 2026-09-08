@@ -1,4 +1,10 @@
-# Trend2Video Pro
+> [!WARNING]
+> **This repository is archived.**
+>
+> Archived on 2026-09-08 by the AI Catalyst Platform Team.
+> It is read-only and no longer maintained.
+
+---# Trend2Video Pro
 
 <p align="center">
   <strong>Turn trends into viral-ready short video packages in one click.</strong>
